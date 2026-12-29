@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="WHAT IF ENGINE — Explore possibilities beyond the world we know. Interactive scientific thought experiments.">
+<title>WHAT IF ENGINE — Explore the Impossible</title>
+<style>
+:root{--bg:#080b12;--panel:#101722;--panel2:#141f2d;--line:rgba(195,215,240,.13);--text:#f4f7fb;--muted:#9baabd;--blue:#83c5ff;--blue2:#398bda;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white;font-weight:750;letter-spacing:.13em;font-size:13px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#243d5c,#101b2a);display:grid;place-items:center;color:#a9d9ff;font-size:20px;box-shadow:inset 0 1px 0 #ffffff28}.links{display:flex;gap:28px}.links a{color:#c1ccda;text-decoration:none;font-size:13px}.links a:hover{color:white}.nav-cta,.primary{border:0;border-radius:999px;padding:11px 18px;background:#eaf4ff;color:#08111c;font-weight:700;font-size:13px}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.hero{padding:104px 0 76px;text-align:center;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:650px;height:430px;left:50%;top:5px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(43,117,190,.22),transparent 68%);pointer-events:none}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.22em;font-weight:750;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.02;letter-spacing:-.065em;margin:22px auto 20px;max-width:900px;font-weight:760}.gradient{background:linear-gradient(100deg,#fff 15%,#9ccfff 65%,#6d9ed0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:610px;margin:0 auto;color:var(--muted);font-size:17px}.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}.secondary{border:1px solid var(--line);border-radius:999px;padding:11px 18px;color:#e7eef7;background:rgba(255,255,255,.035);font-size:13px}.orbital{height:280px;max-width:660px;margin:48px auto 0;position:relative;display:grid;place-items:center}.earth{width:176px;height:176px;border-radius:50%;background:radial-gradient(circle at 33% 30%,#b8e4ff 0,#438cc5 17%,#16466e 46%,#07182b 73%);box-shadow:0 0 55px #368dd966, inset -25px -18px 35px #020811}.earth:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(131,197,255,.18);border-radius:50%;transform:rotate(-22deg) scaleY(.35)}.moon{position:absolute;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#aab7c7 45%,#4b5b70 78%);box-shadow:0 0 25px #b9d9ff55}.moon.one{top:24px;left:calc(50% - 180px)}.moon.two{bottom:26px;right:calc(50% - 190px);width:58px;height:58px}.orbit{position:absolute;width:440px;height:170px;border:1px solid rgba(131,197,255,.23);border-radius:50%;transform:rotate(-16deg)}
+section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.1;margin:9px 0}.section-head p{color:var(--muted);max-width:420px;margin:0;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#121d2a,#0e141e);border:1px solid var(--line);border-radius:20px;padding:23px;min-height:190px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#75bfff66}.card-icon{font-size:23px;margin-bottom:20px}.card h3{font-size:17px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0}.tag{display:inline-block;color:#9bcfff;background:#17304a;border:1px solid #31557566;border-radius:99px;padding:4px 9px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.lab{background:linear-gradient(180deg,rgba(22,38,56,.42),rgba(8,11,18,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.lab-grid{display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:start}.panel{background:rgba(17,25,37,.9);border:1px solid var(--line);border-radius:22px;padding:25px}.panel h3{margin:0 0 5px;font-size:20px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}.field{margin:17px 0}.field label{display:block;font-size:12px;color:#cbd6e3;font-weight:650;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#0a111b;color:white;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#69b7ff}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.run{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(100deg,#dff1ff,#8bcaff);color:#07111c;font-weight:800;letter-spacing:.04em}.result{min-height:280px;display:flex;flex-direction:column;justify-content:center}.result-empty{text-align:center;color:var(--muted);padding:35px 10px}.result-empty .big{font-size:42px;margin-bottom:10px}.result h3{font-size:23px;letter-spacing:-.03em}.result p,.result li{font-size:13px;color:#bdc9d8}.result ul{padding-left:18px}.notice{font-size:11px;color:#8798ab;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.timebox{background:#0b1420;border:1px solid var(--line);border-radius:13px;padding:13px}.timebox b{display:block;color:#a8d7ff;font-size:12px}.timebox span{font-size:11px;color:var(--muted)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.feature-visual{min-height:300px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(circle at 50% 42%,#244d70,#101c2b 45%,#0b111a 75%);display:grid;place-items:center;overflow:hidden}.feature-visual .planet{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#b8e6ff,#367fb7 38%,#09223b 72%);box-shadow:0 0 70px #409ee566}.feature-copy h2{font-size:38px;line-height:1.1;letter-spacing:-.05em}.feature-copy p{color:var(--muted);font-size:14px}.feature-copy li{color:#c5d0df;font-size:13px;margin:9px 0}
+footer{border-top:1px solid var(--line);padding:32px 0;color:#8292a5;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#eaf4ff;color:#08111c;padding:11px 17px;border-radius:99px;font-size:12px;font-weight:700;transition:.25s;z-index:40;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.links,.nav-cta{display:none}.menu{display:block}.links.open{display:flex;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0b111b;flex-direction:column;gap:17px;border-bottom:1px solid var(--line)}.hero{padding:75px 0 48px}.hero p{font-size:15px}.orbital{transform:scale(.78);margin-top:18px;height:220px}.cards{grid-template-columns:1fr 1fr}.lab-grid,.feature{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.timeline{grid-template-columns:1fr 1fr}.feature-copy h2{font-size:32px}}
+@media(max-width:460px){.wrap{width:min(100% - 28px,var(--max))}.cards{grid-template-columns:1fr}.panel{padding:18px}.two{grid-template-columns:1fr}.hero h1{font-size:47px}.orbital{transform:scale(.65);margin-left:-40px;margin-right:-40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="mark">W.</span><span>WHAT IF ENGINE</span></a>
+    <nav class="links" id="links"><a href="#explore">Explore</a><a href="#lab">Experiment Lab</a><a href="#about">About</a></nav>
+    <a class="nav-cta" href="#lab">Run an experiment ↗</a>
+    <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">A DIGITAL LABORATORY FOR CURIOUS MINDS</div>
+      <h1>What if <span class="gradient">everything</span><br>changed?</h1>
+      <p>Question reality. Explore possibilities. Discover how one change could reshape the world we know.</p>
+      <div class="hero-actions"><a class="primary" href="#lab" style="text-decoration:none">Start exploring ↗</a><a class="secondary" href="#explore" style="text-decoration:none">Discover experiments</a></div>
+      <div class="orbital" aria-label="Illustration of Earth and two moons"><div class="orbit"></div><div class="earth"></div><div class="moon one"></div><div class="moon two"></div></div>
+    </div>
+  </section>
+
+  <section id="explore">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">EXPLORE THE UNKNOWN</div><h2>Six ways to question reality.</h2></div><p>Start with a field that fascinates you. Every experiment is a doorway to a different possibility.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">✦</div><h3>Space & Universe</h3><p>Explore planets, stars, gravity, and the scale of the cosmos.</p></article>
+        <article class="card"><div class="card-icon">⌁</div><h3>Humanity</h3><p>Imagine how biology, abilities, and human life could change.</p></article>
+        <article class="card"><div class="card-icon">▦</div><h3>Civilization</h3><p>Question the systems, cities, and societies we live in.</p></article>
+        <article class="card"><div class="card-icon">❋</div><h3>Nature</h3><p>Discover possible effects on oceans, ecosystems, and climate.</p></article>
+        <article class="card"><div class="card-icon">⌘</div><h3>Technology</h3><p>Explore alternate paths for invention and innovation.</p></article>
+        <article class="card"><div class="card-icon">◉</div><h3>Alternate Reality</h3><p>Change a rule and follow the chain of possibilities.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">EXPERIMENT LAB · 001</div><h2>Run your own thought experiment.</h2></div><p>Choose a scenario and adjust its assumptions. This demo produces a qualitative explanation, not a numerical physics simulation.</p></div>
+      <div class="lab-grid">
+        <div class="panel">
+          <h3>Configure experiment</h3><p class="sub">Change the conditions and explore the implications.</p>
+          <div class="field"><label for="scenario">Your “what if” question</label><textarea id="scenario" rows="3">What if Earth had two moons?</textarea></div>
+          <div class="two">
+            <div class="field"><label for="duration">Time horizon</label><select id="duration"><option>1 year</option><option>10 years</option><option selected>100 years</option><option>1000 years</option></select></div>
+            <div class="field"><label for="category">Field</label><select id="category"><option>Space & Universe</option><option>Humanity</option><option>Civilization</option><option>Nature</option><option>Technology</option><option>Alternate Reality</option></select></div>
+          </div>
+          <div class="field"><label for="assumption">Key assumption</label><select id="assumption"><option>Second moon similar in size and distance</option><option>Second moon is smaller and closer</option><option>Second moon is larger and farther away</option><option>Let the engine identify assumptions</option></select></div>
+          <button class="run" id="run">RUN EXPERIMENT ↗</button>
+          <p class="notice">Thought experiment only. The result is illustrative and should not be treated as a verified scientific forecast.</p>
+        </div>
+        <div class="panel result" id="result" aria-live="polite">
+          <div class="result-empty"><div class="big">◌</div><h3>Your next discovery starts here.</h3><p>Configure an experiment and press <b>Run Experiment</b> to see a structured exploration.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap feature">
+      <div class="feature-visual"><div class="planet"></div></div>
+      <div class="feature-copy"><div class="eyebrow">THINK BEYOND THE OBVIOUS</div><h2>Curiosity is the beginning of discovery.</h2><p>WHAT IF ENGINE turns bold questions into structured thought experiments. It separates established science from assumptions and speculation, so imagination can stay curious without losing its sense of evidence.</p><ul><li>Clear assumptions before every scenario.</li><li>Possible consequences, not guaranteed predictions.</li><li>Uncertainty made visible.</li><li>Designed for curious minds everywhere.</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span>© 2026 WHAT IF ENGINE. Explore the impossible.</span><span>Curiosity, with a sense of evidence.</span></div></footer>
+<div class="toast" id="toast">Experiment ready</div>
+<script>
+const $ = id => document.getElementById(id);
+$("menu").addEventListener("click",()=>$("links").classList.toggle("open"));
+$("links").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("links").classList.remove("open")));
+function renderMoonResult(question,duration,assumption){
+  const isMoon=/moon|bulan/i.test(question);
+  if(isMoon){
+    return `<span class="tag">QUALITATIVE EXPLORATION</span>
+      <h3>Two moons, one Earth.</h3>
+      <p><b>Scenario:</b> ${escapeHTML(question)} <br><b>Horizon:</b> ${escapeHTML(duration)}</p>
+      <h4>Core assumptions</h4><ul><li>Both natural satellites have roughly similar masses and orbital distances to today's Moon.</li><li>Their orbital arrangement is stable for the period being considered.</li><li>The Sun and Earth's broad properties remain unchanged.</li></ul>
+      <h4>Effects that are physically plausible</h4><ul><li><b>Tides:</b> Two gravitational influences could create more complex tidal patterns. Local effects depend on orbital geometry and ocean basins.</li><li><b>Night sky:</b> Two bright objects could change night-time illumination depending on their phases and positions.</li><li><b>Eclipses:</b> The timing and patterns of solar and lunar eclipses would become more complicated.</li><li><b>Wildlife:</b> Some species that use moonlight or lunar cycles could respond to altered light patterns.</li></ul>
+      <h4>Illustrative timeline</h4><div class="timeline"><div class="timebox"><b>0–10 years</b><span>Observation and new astronomical calendars.</span></div><div class="timebox"><b>10–30 years</b><span>Improved tide and eclipse predictions.</span></div><div class="timebox"><b>30–60 years</b><span>Longer-term orbital and ecological studies.</span></div><div class="timebox"><b>60–100 years</b><span>Refined models of the two-moon system.</span></div></div>
+      <h4>What remains uncertain?</h4><p>The orbital configuration is crucial. Two moons at similar distances cannot simply be placed on identical orbits and assumed stable. Their masses, orbital inclinations, phases, and gravitational interactions would need numerical modelling.</p>
+      <p><b>Not established:</b> catastrophic tides, a major climate shift, or a collision are not inevitable conclusions from this scenario.</p>`;
+  }
+  return `<span class="tag">STARTING FRAMEWORK</span><h3>${escapeHTML(question || "A new possibility")}</h3>
+    <p><b>Time horizon:</b> ${escapeHTML(duration)}<br><b>Assumption:</b> ${escapeHTML(assumption)}</p>
+    <h4>How to investigate this scenario</h4><ul><li>Define exactly what changes and what stays the same.</li><li>Identify the physical, biological, or social systems affected.</li><li>Trace direct effects before considering indirect consequences.</li><li>Compare several possible outcomes rather than presenting one future as certain.</li></ul>
+    <h4>Suggested timeline</h4><div class="timeline"><div class="timebox"><b>Beginning</b><span>Establish the changed condition.</span></div><div class="timebox"><b>Near term</b><span>Identify immediate consequences.</span></div><div class="timebox"><b>Long term</b><span>Explore feedback and adaptation.</span></div><div class="timebox"><b>Review</b><span>List uncertainties and evidence gaps.</span></div></div>
+    <p><b>Scientific note:</b> This local demo uses a general reasoning template. It does not connect to an AI model or perform a validated scientific simulation.</p>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("run").addEventListener("click",()=>{
+ const q=$("scenario").value.trim(); if(!q){$("scenario").focus();return;}
+ $("result").innerHTML=renderMoonResult(q,$("duration").value,$("assumption").value);
+ $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+ $("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800);
+});
+</script>
+</body>
+</html>
